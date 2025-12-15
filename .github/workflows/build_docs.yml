@@ -1,0 +1,39 @@
+# Placeholder for Docusaurus build workflow
+# This file will be populated in detail in T025
+
+name: Build Docusaurus
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18' # Or your project's Node.js version
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./docs
+
+      - name: Build Docusaurus site
+        run: npm run build
+        working-directory: ./docs
+
+      - name: Archive production artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: docs/build
+

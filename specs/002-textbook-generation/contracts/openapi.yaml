@@ -1,0 +1,174 @@
+openapi: 3.0.0
+info:
+  title: Textbook Generation API
+  version: 1.0.0
+  description: API for AI-assisted textbook content generation and RAG chatbot interaction.
+
+servers:
+  - url: /api/v1
+    description: Primary API server
+
+paths:
+  /generate/chapter:
+    post:
+      summary: Initiate chapter generation
+      description: Initiates the AI-assisted generation of a new textbook chapter based on a given topic.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                topic:
+                  type: string
+                  description: The specific topic for the chapter (e.g., "Robot Kinematics").
+                  example: Robot Kinematics
+                chapter_id:
+                  type: string
+                  description: Optional. A desired ID for the new chapter. If not provided, one will be generated.
+                  example: kinematics-001
+                num_chunks:
+                  type: integer
+                  description: Optional. The desired number of content chunks for the chapter.
+                  example: 5
+      responses:
+        '202':
+          description: Chapter generation initiated successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Chapter generation initiated
+                  chapter_id:
+                    type: string
+                    example: kinematics-001
+                  status_link:
+                    type: string
+                    format: uri
+                    description: URL to check the status of the generation task.
+                    example: /api/v1/chapter/kinematics-001/status
+        '400':
+          description: Invalid request payload.
+
+  /chapter/{chapter_id}/status:
+    get:
+      summary: Get chapter generation status
+      description: Retrieves the current status of a chapter generation task.
+      parameters:
+        - in: path
+          name: chapter_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the chapter generation task.
+      responses:
+        '200':
+          description: Current status of the chapter generation.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chapter_id:
+                    type: string
+                    example: kinematics-001
+                  status:
+                    type: string
+                    enum: [pending, in_progress, completed, failed]
+                    example: in_progress
+                  progress:
+                    type: number
+                    format: float
+                    description: Progress percentage (0-100).
+                    example: 60.5
+                  generated_chunks:
+                    type: array
+                    items:
+                      type: string
+                    description: List of IDs of content chunks that have been successfully generated.
+                    example: [chunk-001, chunk-002]
+        '404':
+          description: Chapter ID not found.
+
+  /chatbot/query:
+    post:
+      summary: Submit chatbot query
+      description: Submits a natural language query to the RAG chatbot and retrieves an answer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: string
+                  description: The user's question for the chatbot.
+                  example: What are the different types of robot actuators?
+                session_id:
+                  type: string
+                  description: Optional. A session ID for maintaining conversation context.
+                  example: user-session-123
+      responses:
+        '200':
+          description: Chatbot response with citations.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response_text:
+                    type: string
+                    description: The chatbot's answer, or a refusal message if out of scope.
+                    example: Robot actuators convert energy into motion. Common types include electric motors, hydraulic cylinders, and pneumatic actuators.
+                  citations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        chapter_id:
+                          type: string
+                          example: robot-actuators
+                        section_id:
+                          type: string
+                          example: electric-motors
+                        excerpt:
+                          type: string
+                          example: "...Electric motors are widely used due to their precision and control..."
+        '400':
+          description: Invalid request payload.
+
+  /chapter/{chapter_id}/chunk/{chunk_id}:
+    get:
+      summary: Get content chunk
+      description: Retrieves the markdown content of a specific textbook content chunk.
+      parameters:
+        - in: path
+          name: chapter_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the chapter the chunk belongs to.
+        - in: path
+          name: chunk_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the specific content chunk.
+      responses:
+        '200':
+          description: Markdown content of the requested chunk.
+          content:
+            text/markdown:
+              schema:
+                type: string
+                example: |
+                  # Electric Motors as Actuators
+                  
+                  Electric motors are widely used due to their precision and control...
+        '404':
+          description: Chapter or Chunk ID not found.

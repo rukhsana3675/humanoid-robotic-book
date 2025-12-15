@@ -1,0 +1,43 @@
+# Gitignore for Textbook Generation Project
+
+# Node.js/JavaScript/TypeScript
+node_modules/
+dist/
+build/
+*.log
+.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.npm/
+.eslintcache
+.prettierignore-cache
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.vscode/
+
+# IDE and OS specific files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.idea/
+
+# Docker
+.dockerignore
+
+# Docusaurus build output
+.docusaurus/
+build/

@@ -1,55 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+**Sync Impact Report**
+
+- **Version change:** none → 1.0.0
+- **List of modified principles:**
+    - `[PRINCIPLE_1_NAME]` → `I. Core Rules`
+    - `[PRINCIPLE_2_NAME]` → `II. Deliverables`
+    - `[PRINCIPLE_3_NAME]` → `III. File Layout`
+    - `[PRINCIPLE_4_NAME]` → `IV. Writing Rules`
+    - `[PRINCIPLE_5_NAME]` → `V. RAG Chatbot Rules`
+- **Added sections:** none
+- **Removed sections:** `[SECTION_2_NAME]`, `[SECTION_3_NAME]`
+- **Templates requiring updates:**
+    - ✅ `.specify/memory/constitution.md`
+    - ✅ `.gemini/commands/sp.constitution.toml`
+    - ✅ `.specify/templates/plan-template.md`
+- **Follow-up TODOs:** none
+-->
+# Physical AI & Humanoid Robotics Textbook Constitution
+
+<!--
+- Version: 1.0.0
+- Ratified: 2025-12-15
+-->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Core Rules
+- Write the book in small markdown chunks.
+- Each file must have frontmatter: id, title, chapter, section, summary, keywords, canonical_excerpt, last_modified.
+- Keep all text concise and non-repetitive.
+- Chatbot must answer only from book content and cite chapter/section.
+- No unsafe robotics instructions.
+- All content must be easy for Spec-Kit to generate and Claude Code to edit.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Deliverables
+- Docusaurus book (markdown/MDX).
+- Backend: FastAPI + OpenAI + Qdrant + Neon.
+- Embedded chat widget inside the book.
+- GitHub Pages deployment + CI.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. File Layout
+- /docs/
+- /spec/
+- /src/backend/
+- /scripts/
+- /.github/workflows/
+- CONSTITUTION.md
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Writing Rules
+- Chunk size ~400–800 tokens.
+- 2–8 short paragraphs per chunk.
+- 1 short EXERCISE at the end.
+- canonical_excerpt ≤ 50 words.
+- No duplication across chunks.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
-
-### [PRINCIPLE_6_NAME]
-
-
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. RAG Chatbot Rules
+- Answers only from book → cite chapter/section + excerpt.
+- If outside scope → politely refuse.
+- Keep answers short (≤120 tokens).
+- Safe, ethical robotics only.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All PRs/reviews must verify compliance with this constitution. Complexity must be justified.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-15 | **Last Amended**: 2025-12-15

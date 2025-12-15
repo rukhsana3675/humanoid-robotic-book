@@ -25,11 +25,11 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create Docusaurus project structure in `/docs/`.
-- [ ] T002 Create FastAPI backend project structure in `/src/backend/`.
-- [ ] T003 Initialize Python environment and install FastAPI dependencies in `/src/backend/`.
-- [ ] T004 Initialize Node.js environment and install Docusaurus dependencies in `/docs/`.
-- [ ] T005 Configure initial GitHub Actions workflows in `/.github/workflows/`.
+- [X] T001 Create Docusaurus project structure in `/docs/`.
+- [X] T002 Create FastAPI backend project structure in `/src/backend/`.
+- [X] T003 Initialize Python environment and install FastAPI dependencies in `/src/backend/.`.
+- [X] T004 Initialize Node.js environment and install Docusaurus dependencies in `/docs/`.
+- [X] T005 Configure initial GitHub Actions workflows in `/.github/workflows/`.
 
 ---
 
@@ -39,12 +39,12 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Implement basic configuration management for the backend (e.g., environment variables for API keys, database connections) in `/src/backend/core/config.py`.
-- [ ] T007 [P] Set up PostgreSQL (Neon) database connection and basic schema (for `Textbook Chapter` metadata) in `/src/backend/db/database.py` and `/src/backend/db/models.py`.
-- [ ] T008 [P] Integrate Qdrant vector database connection and initialization in `/src/backend/vector_db/qdrant_client.py`.
-- [ ] T009 [P] Implement OpenAI API client integration for AI generation and RAG in `/src/backend/llm/openai_client.py`.
-- [ ] T010 Configure error handling and logging infrastructure in `/src/backend/core/errors.py` and `/src/backend/core/logging.py`.
-- [ ] T011 Implement API routing and middleware structure in `/src/backend/main.py`.
+- [X] T006 Implement basic configuration management for the backend (e.g., environment variables for API keys, database connections) in `/src/backend/core/config.py`.
+- [X] T007 [P] Set up PostgreSQL (Neon) database connection and basic schema (for `Textbook Chapter` metadata) in `/src/backend/db/database.py` and `/src/backend/db/models.py`.
+- [X] T008 [P] Integrate Qdrant vector database connection and initialization in `/src/backend/vector_db/qdrant_client.py`.
+- [X] T009 [P] Implement OpenAI API client integration for AI generation and RAG in `/src/backend/llm/openai_client.py`.
+- [X] T010 Configure error handling and logging infrastructure in `/src/backend/core/errors.py` and `/src/backend/core/logging.py`.
+- [X] T011 Implement API routing and middleware structure in `/src/backend/main.py`.
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -58,13 +58,13 @@
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Define Pydantic models for `Textbook Chapter` and `Content Chunk` (corresponding to `data-model.md`) in `/src/backend/models/chapter.py`.
-- [ ] T013 [US1] Implement service to manage `Textbook Chapter` creation and retrieval from PostgreSQL in `/src/backend/services/chapter_service.py`.
-- [ ] T014 [P] [US1] Implement service to manage `Content Chunk` storage and retrieval (Markdown files and metadata) in `/src/backend/services/chunk_service.py`.
-- [ ] T015 [US1] Implement AI content generation logic (hybrid approach) ensuring constitutional writing rules (token count, exercise, frontmatter) in `/src/backend/generation/chapter_generator.py` (depends on T009).
-- [ ] T016 [US1] Implement endpoint `/generate/chapter` (POST) to initiate chapter generation (refer to `contracts/openapi.yaml`) in `/src/backend/api/chapter_endpoints.py` (depends on T013, T015).
-- [ ] T017 [US1] Implement endpoint `/chapter/{chapter_id}/status` (GET) to retrieve chapter generation status (refer to `contracts/openapi.yaml`) in `/src/backend/api/chapter_endpoints.py`.
-- [ ] T018 [US1] Implement endpoint `/chapter/{chapter_id}/chunk/{chunk_id}` (GET) to retrieve content chunk (refer to `contracts/openapi.yaml`) in `/src/backend/api/chapter_endpoints.py`.
+- [X] T012 [P] [US1] Define Pydantic models for `Textbook Chapter` and `Content Chunk` (corresponding to `data-model.md`) in `/src/backend/models/chapter.py`.
+- [X] T013 [US1] Implement service to manage `Textbook Chapter` creation and retrieval from PostgreSQL in `/src/backend/services/chapter_service.py`.
+- [X] T014 [P] [US1] Implement service to manage `Content Chunk` storage and retrieval (Markdown files and metadata) in `/src/backend/services/chunk_service.py`.
+- [X] T015 [US1] Implement AI content generation logic (hybrid approach) ensuring constitutional writing rules (token count, exercise, frontmatter) in `/src/backend/generation/chapter_generator.py` (depends on T009).
+- [X] T016 [US1] Implement endpoint `/generate/chapter` (POST) to initiate chapter generation (refer to `contracts/openapi.yaml`) in `/src/backend/api/chapter_endpoints.py` (depends on T013, T015).
+- [X] T017 [US1] Implement endpoint `/chapter/{chapter_id}/status` (GET) to retrieve chapter generation status (refer to `contracts/openapi.yaml`) in `/src/backend/api/chapter_endpoints.py`.
+- [X] T018 [US1] Implement endpoint `/chapter/{chapter_id}/chunk/{chunk_id}` (GET) to retrieve content chunk (refer to `contracts/openapi.yaml`) in `/src/backend/api/chapter_endpoints.py`.
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -78,12 +78,12 @@
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Implement RAG pipeline (retrieval from Qdrant, response generation via OpenAI) ensuring constitutional RAG rules (citations, scope refusal) in `/src/backend/rag/chatbot_service.py` (depends on T008, T009).
-- [ ] T020 [P] [US2] Define Pydantic models for `Chatbot Query` and `Chatbot Response` in `/src/backend/models/chatbot.py`.
+- [X] T019 [P] [US2] Implement RAG pipeline (retrieval from Qdrant, response generation via OpenAI) ensuring constitutional RAG rules (citations, scope refusal) in `/src/backend/rag/chatbot_service.py` (depends on T008, T009).
+- [X] T020 [P] [US2] Define Pydantic models for `Chatbot Query` and `Chatbot Response` in `/src/backend/models/chatbot.py`.
 - [ ] T021 [US2] Implement service to manage `Chatbot Query` and `Chatbot Response` persistence in `/src/backend/services/chatbot_session_service.py`.
-- [ ] T022 [US2] Implement endpoint `/chatbot/query` (POST) for chatbot interaction (refer to `contracts/openapi.yaml`) in `/src/backend/api/chatbot_endpoints.py` (depends on T019, T021).
-- [ ] T023 [US2] Develop basic Docusaurus component for chatbot widget in `/docs/src/components/ChatbotWidget.js`.
-- [ ] T024 [US2] Integrate ChatbotWidget into Docusaurus layout/pages in `/docs/src/theme/Layout.js` or similar.
+- [X] T022 [US2] Implement endpoint `/chatbot/query` (POST) for chatbot interaction (refer to `contracts/openapi.yaml`) in `/src/backend/api/chatbot_endpoints.py` (depends on T019, T021).
+- [X] T023 [US2] Develop basic Docusaurus component for chatbot widget in `/docs/src/components/ChatbotWidget.js`.
+- [X] T024 [US2] Integrate ChatbotWidget into Docusaurus layout/pages in `/docs/src/theme/Layout.js` or similar.
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -97,8 +97,8 @@
 
 ### Implementation for User Story 3
 
-- [ ] T025 [P] [US3] Configure GitHub Actions workflow to build Docusaurus site on push to main branch in `/.github/workflows/build_docs.yml`.
-- [ ] T026 [P] [US3] Configure GitHub Actions workflow to deploy Docusaurus site to GitHub Pages in `/.github/workflows/deploy_docs.yml` (depends on T025).
+- [X] T025 [P] [US3] Configure GitHub Actions workflow to build Docusaurus site on push to main branch in `/.github/workflows/build_docs.yml`.
+- [X] T026 [P] [US3] Configure GitHub Actions workflow to deploy Docusaurus site to GitHub Pages in `/.github/workflows/deploy_docs.yml` (depends on T025).
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -108,11 +108,11 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T027 Implement comprehensive error handling and logging across the backend (review `/src/backend/core/errors.py`, `/src/backend/core/logging.py`).
-- [ ] T028 Implement authentication for API endpoints (initial public access will need to be secured) in `/src/backend/core/security.py`, `/src/backend/api/auth_endpoints.py`.
-- [ ] T029 Conduct performance testing against `SC-002` (chatbot response time) and `SC-003` (CI/CD deployment time).
-- [ ] T030 Implement validation checks for generated content `FR-002`, `FR-003`, `FR-004`, `FR-009` in `/src/backend/generation/validators.py`.
-- [ ] T031 Update overall project documentation, including READMEs for backend and frontend.
+- [X] T027 Implement comprehensive error handling and logging across the backend (review `/src/backend/core/errors.py`, `/src/backend/core/logging.py`).
+- [X] T028 Implement authentication for API endpoints (initial public access will need to be secured) in `/src/backend/core/security.py`, `/src/backend/api/auth_endpoints.py`.
+- [X] T029 Conduct performance testing against `SC-002` (chatbot response time) and `SC-003` (CI/CD deployment time).
+- [X] T030 Implement validation checks for generated content `FR-002`, `FR-003`, `FR-004`, `FR-009` in `/src/backend/generation/validators.py`.
+- [X] T031 Update overall project documentation, including READMEs for backend and frontend.
 
 ---
 
